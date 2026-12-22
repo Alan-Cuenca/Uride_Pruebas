@@ -7,7 +7,6 @@
 
   [![Version](https://img.shields.io/badge/Versión-1.0.0-blue.svg)](#)
   [![Pruebas](https://img.shields.io/badge/Cátedra-Gestión_de_Pruebas-8A2BE2.svg)](#)
-  [![Licencia](https://img.shields.io/badge/License-MIT-green.svg)](#)
 </div>
 
 <br />
@@ -116,12 +115,12 @@ JWT_SECRET=tu-llave-segura
 
 ### 2. Inicialización de la Base de Datos
 
-Antes de arrancar el sistema por primera vez, debes construir las tablas y crear el usuario administrador por defecto. Abre una consola, entra al backend e instala sus dependencias primero:
+Antes de arrancar el sistema por primera vez, debes construir las tablas y cargar los datos de prueba. Abre una consola, entra al backend e instala sus dependencias primero:
 ```bash
 cd backend
 npm install
 node setupDB.js      # Ejecuta el script SQL para crear las tablas
-node createAdmin.js  # Crea el superusuario Administrador inicial
+node seed.js         # Carga datos de prueba, incluido un administrador
 ```
 
 ### 3. Arranque del Entorno (Desarrollo)
@@ -152,7 +151,7 @@ Para cumplir explícitamente con los entregables de *Gestión de Pruebas e Impla
 
 1. **Unit Testing:** Implementado con `Jest` a nivel de micro-funciones (Ej: Algoritmo que calcula penalizaciones reputacionales).
 2. **Integration Testing:** Apoyado por `Supertest` para ejecutar Requests asíncronos HTTP evaluando las barreras del JWT y los Endpoints del servidor.
-3. **E2E / Automatización UX:** Cobertura de flujos mediante `Selenium` para emular escenarios de uso crítico en el marco web (Moderación y resolución).
+3. **E2E / Automatización UX:** Cobertura de flujos mediante `Cypress` para emular escenarios de uso crítico en el marco web (Moderación y resolución).
 4. **Pruebas No Funcionales (Carga):** Testeo perimetral bajo estrés en horas pico universitarias usando `JMeter`.
 5. **Calidad de Código / Seguridad Estática:** Ejecución de sondeos continuos usando `SonarQube` (Deuda algorítmica) y test anti-inyecciones `OWASP-ZAP` para robustez de credenciales.
 
@@ -163,6 +162,13 @@ Para cumplir explícitamente con los entregables de *Gestión de Pruebas e Impla
 1. Este repositorio se basa en Tareas registradas en el archivo `TAREAS_URIDE.md`.
 2. Asigna un `Task-ID` a tu rama de forma estructurada: `git checkout -b feature/BK-1-autenticacion`.
 3. Todo código desarrollado **debe** presentar un levantamiento de requerimiento documentado en formato markdown dentro de la suite `/documentacion`. Sin este reporte estudiantil, la tarea no se acepta en RAMA `main`.
+
+---
+
+## 👥 Autoría
+
+- **[NIXONHS](https://github.com/NIXONHS)**: desarrollo principal del backend, el panel web y la aplicación móvil.
+- **Alan Puruncajas ([Alan-Cuenca](https://github.com/Alan-Cuenca))**: pruebas con Jest y Cypress, Docker, pipeline de Jenkins y correcciones. Ver la [guía de ejecución de pruebas](guia_ejecucion_pruebas.md).
 
 ---
 
